@@ -46,8 +46,13 @@ def check_db_connection(retry=None):
         db_passwd = make_url(conn_str).password
         db_host = make_url(conn_str).host
         db_name = make_url(conn_str).database
+        db_port = make_url(conn_str).port
         connection = psycopg2.connect(
-            user=db_user, host=db_host, password=db_passwd, database=db_name
+            user=db_user,
+            host=db_host,
+            port=db_port,
+            password=db_passwd,
+            database=db_name,
         )
 
     except psycopg2.Error as e:
@@ -142,8 +147,13 @@ def init_datastore():
     db_passwd = make_url(conn_str).password
     db_host = make_url(conn_str).host
     db_name = make_url(conn_str).database
+    db_port = make_url(conn_str).port
     connection = psycopg2.connect(
-        user=db_user, host=db_host, password=db_passwd, database=db_name
+        user=db_user,
+        host=db_host,
+        port=db_port,
+        password=db_passwd,
+        database=db_name,
     )
     cursor = connection.cursor()
 
